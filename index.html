@@ -1,317 +1,633 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ankit’s Portfolio | Aerospace Design Engineer</title>
-<meta name="description" content="Ankit Panigrahi, Aerospace Design Engineer: fuel system LRUs for AMCA and LCA Mk2, test rigs, stress analysis, PDR/CDR documentation.">
-<link rel="shortcut icon" href="images/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Big+Shoulders+Display:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-<style>
-:root{--ink:#14002e;--cob:#2b3cff;--ye:#ffe600;--pk:#ff3d9a;--or:#ff6a00;--mt:#00e5a0;--li:#b69cff;--cr:#fff4dc;--pu:#3b0a7a}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--cr);color:var(--ink);font:400 16px/1.65 'Chakra Petch',system-ui,sans-serif;overflow-x:hidden}
-a{color:inherit}
-h1,h2,h3,.big{font-family:'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;line-height:.92}
-.wrap{max-width:1180px;margin:auto;padding:0 20px;position:relative}
-section{padding:100px 0;position:relative;border-top:6px solid #000;--fg:var(--ink)}
-section{color:var(--fg)}
-.tag{display:inline-block;background:var(--pk);color:#fff;font-weight:600;padding:4px 14px;border:3px solid #000;box-shadow:4px 4px 0 #000;transform:rotate(-3deg);margin-bottom:16px;text-transform:uppercase}
-h2{font:400 clamp(44px,8.5vw,104px)/1 'Bungee',Impact,sans-serif;color:#fff;text-shadow:3px 3px 0 #000,6px 6px 0 var(--sh,var(--pk)),9px 9px 0 #000;margin-bottom:22px;letter-spacing:.01em}
-.lead{max-width:780px;margin-bottom:38px;font-size:18px;font-weight:600}
-.btn{display:inline-block;background:var(--pk);color:#fff;font-weight:600;padding:14px 28px;text-decoration:none;text-transform:uppercase;border:4px solid #000;box-shadow:6px 6px 0 #000;cursor:pointer;font-family:inherit;font-size:16px;transition:.15s;margin:0 8px 12px 0}
-.btn:hover{transform:translate(4px,4px);box-shadow:2px 2px 0 #000;background:var(--ye);color:#000}.btn.alt{background:var(--mt);color:#000}
-/* preloader */
-#pre{position:fixed;inset:0;background:var(--ye);z-index:9999;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;transition:opacity .6s}
-#pre.out{opacity:0;pointer-events:none}
-.ring{width:90px;height:90px;border:10px solid #000;border-top-color:var(--pk);border-right-color:var(--cob);border-bottom-color:var(--mt);border-radius:50%;animation:sp 1s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--ye);border-bottom:5px solid #000}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font:400 22px 'Bungee';text-decoration:none;color:var(--ink)}.brand b{color:var(--pk);text-shadow:2px 2px 0 #000}
-nav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
-nav li a{display:block;padding:5px 10px;text-decoration:none;text-transform:uppercase;font-size:13px;font-weight:600;border:2px solid transparent}
-nav li a:hover,nav li a.on{background:var(--pk);color:#fff;border-color:#000;box-shadow:3px 3px 0 #000}
-#mb{display:none;background:var(--pk);border:3px solid #000;color:#fff;padding:4px 14px;font-family:inherit;font-weight:600;font-size:15px;text-transform:uppercase;box-shadow:3px 3px 0 #000}
-@media(max-width:1020px){#mb{display:block}nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--ye);flex-direction:column;padding:10px 20px;border-bottom:5px solid #000}nav ul.open{display:flex}}
-/* altitude gauge */
-#alt{position:fixed;right:18px;top:100px;bottom:90px;width:50px;z-index:90;border-left:5px solid #000;font:600 11px 'Chakra Petch';color:#000;display:flex;flex-direction:column;justify-content:space-between;padding-left:8px;pointer-events:none}
-#alt span{background:#fff;border:2px solid #000;padding:0 4px;width:max-content}
-#alt i{position:absolute;left:-13px;width:20px;height:20px;background:var(--pk);border:3px solid #000;transform:rotate(45deg);top:0}
-#alt em{position:absolute;left:14px;background:var(--ye);color:#000;border:2px solid #000;padding:0 5px;font-style:normal;top:0;margin-top:-10px}
-@media(max-width:700px){#alt{display:none}}
-/* hero */
-#home{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:100px;overflow:hidden;border-top:0;color:#fff;
-background:radial-gradient(rgba(255,255,255,.22) 2px,transparent 2.5px) 0 0/22px 22px,repeating-conic-gradient(from 0deg at 75% 40%,rgba(255,230,0,.2) 0 7deg,transparent 7deg 14deg),linear-gradient(135deg,rgba(43,60,255,.82),rgba(59,10,122,.9) 55%,rgba(255,61,154,.78)),url('uploads/-.jpg') center/cover fixed,var(--cob)}
-#home h1{font:400 clamp(58px,13vw,190px)/.95 'Bungee',Impact,sans-serif;color:var(--ye);text-shadow:4px 4px 0 #000,8px 8px 0 var(--pk),12px 12px 0 #000,16px 16px 0 var(--mt)}
-#home h1 small{display:block;font:600 clamp(14px,2vw,22px) 'Chakra Petch';background:#fff;color:var(--ink);border:3px solid #000;box-shadow:5px 5px 0 #000;padding:3px 12px;width:max-content;max-width:100%;text-shadow:none;margin-bottom:24px;transform:rotate(-1.5deg)}
-.words{font:900 clamp(24px,4vw,46px) 'Big Shoulders Display';text-transform:uppercase;margin:34px 0 22px;background:#000;color:var(--mt);padding:8px 16px;border:4px solid var(--ye);width:max-content;max-width:100%;min-height:1.4em;transform:rotate(1deg)}
-.words:before{content:"I AM SPECIALISED IN › ";color:#fff}
-#cur{border-right:4px solid var(--pk);animation:bl .7s steps(1) infinite}@keyframes bl{50%{border-color:transparent}}
-.hero-p{max-width:740px;background:#fff;color:var(--ink);border:4px solid #000;box-shadow:8px 8px 0 var(--or);padding:16px 20px;margin-bottom:30px;font-weight:600}
-.hud{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
-.hud span{border:3px solid #000;padding:4px 12px;font-size:13px;background:var(--ye);color:#000;box-shadow:4px 4px 0 #000;transform:rotate(-1deg)}
-.hud span:nth-child(2n){background:var(--mt);transform:rotate(1deg)}.hud span:nth-child(3n){background:var(--li)}.hud span:nth-child(5n){background:var(--or)}
-.hud b{font-weight:700}
-#jet{position:absolute;top:18%;left:-300px;width:280px;animation:fly 14s linear infinite;filter:drop-shadow(6px 6px 0 #000)}
-@keyframes fly{to{left:110%;top:6%}}
-.radar{position:absolute;right:-140px;bottom:-140px;width:460px;height:460px;border-radius:50%;border:6px solid #000;background:repeating-radial-gradient(circle,var(--pk) 0 20px,var(--ye) 20px 40px,var(--mt) 40px 60px,var(--cob) 60px 80px);opacity:.9}
-.radar:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,.8),transparent 25%);animation:sp 4s linear infinite}
-#home>.wrap{width:100%}
-/* section themes */
-#about{background:radial-gradient(rgba(0,0,0,.2) 2px,transparent 2.5px) 0 0/20px 20px,var(--ye);--sh:var(--cob)}
-#skills{background:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 14px,transparent 14px 28px),var(--pk);--sh:var(--ye)}
-#experience{background:conic-gradient(rgba(0,0,0,.09) 25%,transparent 0 50%,rgba(0,0,0,.09) 0 75%,transparent 0) 0 0/64px 64px,var(--mt);--sh:var(--pu)}
-#education{background:radial-gradient(circle,rgba(255,255,255,.45) 0 9px,transparent 10px) 0 0/44px 44px,var(--li);--sh:var(--or)}
-#services{background:linear-gradient(rgba(255,255,255,.14) 2px,transparent 2px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.14) 2px,transparent 2px) 0 0/40px 40px,var(--cob);--fg:#fff;--sh:var(--ye)}
-#hireme{background:repeating-linear-gradient(-45deg,rgba(0,0,0,.12) 0 16px,transparent 16px 32px),var(--or);--sh:var(--mt)}
-#portfolio{background:linear-gradient(rgba(20,0,46,.12) 2px,transparent 2px) 0 0/36px 36px,linear-gradient(90deg,rgba(20,0,46,.12) 2px,transparent 2px) 0 0/36px 36px,var(--cr);--sh:var(--cob)}
-#contact{background:radial-gradient(var(--ye) 2px,transparent 3px) 0 0/50px 50px,radial-gradient(var(--pk) 2px,transparent 3px) 25px 25px/50px 50px,var(--pu);--fg:#fff;--sh:var(--pk)}
-#contact .lead,#services .lead{background:#000;padding:12px 16px;border:3px solid var(--ye)}
-/* about */
-.two{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:start}
-@media(max-width:860px){.two{grid-template-columns:1fr}}
-.spec{background:#fff;border:4px solid #000;box-shadow:10px 10px 0 #000;margin:30px 0;position:relative}
-.spec:before{content:"DATA PLATE";position:absolute;top:-16px;left:14px;background:var(--pk);color:#fff;border:3px solid #000;padding:0 10px;font-size:13px;font-weight:600}
-.spec li{list-style:none;display:flex;justify-content:space-between;gap:14px;padding:11px 18px;border-bottom:3px dotted #000}
-.spec li:last-child{border:0}.spec li:nth-child(odd){background:var(--cr)}.spec span:first-child{color:var(--cob);font-weight:700}.spec span:last-child{text-align:right}
-.photo{position:relative;border:5px solid #000;padding:10px;background:var(--pk);transform:rotate(3deg);box-shadow:16px 16px 0 var(--cob),16px 16px 0 3px #000}
-.photo img{width:100%;display:block;min-height:260px;background:linear-gradient(135deg,var(--mt),var(--li));border:4px solid #000}
-.photo:after{content:"CLEARED FOR TAKE-OFF";position:absolute;bottom:-20px;left:-20px;background:var(--ye);color:#000;border:3px solid #000;font-weight:700;padding:3px 12px;font-size:13px;transform:rotate(-4deg)}
-/* skills */
-.bars{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px}@media(max-width:760px){.bars{grid-template-columns:1fr}}
-.bar b{display:flex;justify-content:space-between;text-transform:uppercase;font-size:17px}
-.trk{height:24px;border:4px solid #000;margin-top:6px;background:#fff;box-shadow:4px 4px 0 #000}
-.trk div{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--cob) 0 14px,var(--ye) 14px 28px,var(--mt) 28px 42px);border-right:4px solid #000;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-.chips span{border:3px solid #000;background:#fff;color:#000;padding:3px 12px;font-size:14px;font-weight:600;box-shadow:3px 3px 0 #000}
-.chips span:nth-child(4n){background:var(--ye)}.chips span:nth-child(4n+1){background:var(--mt)}.chips span:nth-child(4n+2){background:var(--li)}.chips span:nth-child(7n){background:var(--or);color:#fff}
-/* timeline */
-.tl{border-left:8px solid #000;margin-left:10px;padding-left:34px;display:grid;gap:44px}
-.job{background:#fff;border:4px solid #000;padding:26px;position:relative;box-shadow:12px 12px 0 var(--ink)}
-.job:before{content:"✈";position:absolute;left:-62px;top:20px;width:42px;height:42px;display:grid;place-items:center;background:var(--ye);border:4px solid #000;border-radius:50%;font-size:20px}
-.job h3{font-size:38px;color:var(--cob)}.job .when{display:inline-block;background:var(--pk);color:#fff;font-weight:600;padding:2px 12px;margin:8px 0 12px;border:3px solid #000}
-.job h4{color:var(--or);margin:16px 0 4px;text-transform:uppercase}.job ul{padding-left:22px}.job li{margin:5px 0}
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
-.card{background:#fff;color:var(--ink);border:4px solid #000;padding:26px;position:relative;box-shadow:8px 8px 0 #000;transition:.2s}
-.card:hover{transform:translate(-6px,-6px) rotate(-1deg);box-shadow:14px 14px 0 #000}
-.card i{font-size:44px;display:inline-block;background:#000;color:var(--ye);padding:2px 14px;margin-bottom:6px}
-.card h3{font-size:32px;margin:8px 0;color:var(--cob)}.card p{font-size:15px;font-weight:600}
-.card:nth-child(4n+1){background:var(--ye)}.card:nth-child(4n+2){background:var(--mt)}.card:nth-child(4n+3){background:var(--li)}.card:nth-child(4n){background:var(--pk);color:#fff}.card:nth-child(4n) h3{color:var(--ye)}
-/* hire */
-.quote{background:#fff;color:var(--ink);font-weight:700;font-size:22px;padding:24px 28px;max-width:880px;border:5px solid #000;transform:rotate(-1deg);box-shadow:12px 12px 0 var(--pk)}
-#hire-video{position:relative;padding:150px 0;text-align:center;overflow:hidden;border-top:6px solid #000;color:#fff}
-#hire-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-#hire-video:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(43,60,255,.7),rgba(255,61,154,.6),rgba(255,106,0,.55));z-index:-1}
-#hire-video h2{color:var(--ye);text-shadow:4px 4px 0 #000,8px 8px 0 var(--pk)}#hire-video h2 u{text-decoration:none;color:var(--mt)}
-#hire-video p{font-weight:600;font-size:18px;background:#000;display:inline-block;padding:10px 16px}
-/* counters */
-#count{background:radial-gradient(rgba(0,0,0,.25) 3px,transparent 3.5px) 0 0/24px 24px,var(--pu);padding:60px 0;border-top:6px solid #000;border-bottom:16px solid;border-image:repeating-linear-gradient(45deg,var(--ye) 0 20px,#000 20px 40px) 16}
-#count .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px}
-.ct{padding:22px;text-align:center;border:4px solid #000;box-shadow:8px 8px 0 #000;background:var(--ye);color:#000}
-.ct:nth-child(2){background:var(--mt)}.ct:nth-child(3){background:var(--pk);color:#fff}.ct:nth-child(4){background:var(--li)}.ct:nth-child(5){background:var(--or)}
-.ct b{display:block;font:400 56px 'Bungee';line-height:1.1;text-shadow:3px 3px 0 rgba(0,0,0,.25)}.ct span{text-transform:uppercase;font-size:14px;font-weight:700}
-/* portfolio */
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-.filters button{background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;color:#000;padding:8px 16px;font:600 14px 'Chakra Petch';text-transform:uppercase;cursor:pointer}
-.filters button:hover,.filters button.on{background:var(--pk);color:#fff;transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
-#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:24px}
-.g{position:relative;aspect-ratio:4/3;border:5px solid #000;overflow:hidden;cursor:zoom-in;background:repeating-linear-gradient(45deg,var(--li) 0 20px,var(--mt) 20px 40px);box-shadow:8px 8px 0 var(--pk);animation:pop .4s;transition:.2s}
-.g:nth-child(3n+2){box-shadow:8px 8px 0 var(--cob)}.g:nth-child(3n){box-shadow:8px 8px 0 var(--or)}
-.g:hover{transform:rotate(-1.5deg) scale(1.02)}
-@keyframes pop{from{opacity:0;transform:scale(.92)}}
-.g img{width:100%;height:100%;object-fit:cover;transition:.5s;display:block}
-.g:after{content:attr(data-n);position:absolute;left:0;bottom:0;background:var(--ye);color:#000;border-top:4px solid #000;border-right:4px solid #000;font-weight:700;padding:2px 12px;font-size:13px}
-.g.hide{display:none}
-#lb{position:fixed;inset:0;background:rgba(59,10,122,.95);z-index:9000;display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
-#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border:6px solid var(--ye);box-shadow:14px 14px 0 var(--pk)}
-/* contact */
-form{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){form{grid-template-columns:1fr}}
-input,textarea{width:100%;background:#fff;border:4px solid #000;box-shadow:6px 6px 0 var(--mt);color:var(--ink);padding:14px;font:inherit;font-weight:600}
-input:focus,textarea:focus{outline:none;background:var(--ye);box-shadow:6px 6px 0 var(--pk)}
-.col{display:grid;gap:20px}textarea{height:100%;min-height:150px}form .btn{grid-column:1/-1;justify-self:center}
-.social{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin:60px 0 10px}
-.social a{display:flex;flex-direction:column;align-items:center;text-decoration:none;font-size:14px;font-weight:600;gap:8px;transition:.2s}
-.social i{font-size:38px;border:4px solid #000;padding:10px 16px;background:var(--ye);color:#000;box-shadow:6px 6px 0 #000}
-.social a:nth-child(2n) i{background:var(--mt)}.social a:nth-child(3n) i{background:var(--pk);color:#fff}
-.social a:hover{transform:translateY(-8px) rotate(-3deg)}
-footer{border-top:16px solid;border-image:repeating-linear-gradient(45deg,var(--ye) 0 20px,#000 20px 40px) 16;text-align:center;padding:34px 20px;background:#000;color:var(--ye)}
-footer p{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;text-transform:uppercase;font-size:14px;font-weight:600}footer a:hover{color:var(--pk)}footer small{display:block;margin-top:14px;color:var(--mt)}
-#top{position:fixed;right:18px;bottom:18px;z-index:95;background:var(--pk);color:#fff;width:50px;height:50px;display:grid;place-items:center;text-decoration:none;font-size:22px;border:4px solid #000;box-shadow:4px 4px 0 #000}
-.mq{background:#000;color:var(--ye);overflow:hidden;white-space:nowrap;border-block:6px solid #000;font:400 28px 'Bungee';padding:10px 0;background-image:repeating-linear-gradient(90deg,transparent 0 0,transparent 0 0)}
-.mq div{display:inline-block;animation:mq 30s linear infinite}.mq span{background:linear-gradient(90deg,var(--ye),var(--pk),var(--mt),var(--li),var(--or),var(--ye));-webkit-background-clip:text;background-clip:text;color:transparent}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ankit Panigrahi — Aerospace Design Engineer | ankit.cv</title>
+    <meta
+      name="description"
+      content="Portfolio of Ankit Panigrahi — Aerospace Design Engineer with 3.5 years designing fuel system LRUs for AMCA & LCA Mk2 combat aircraft and test rigs. Based in Whitefield, Bengaluru."
+    />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./parish-tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-/* ===== phone & tablet fixes ===== */
-html,body{overflow-x:clip;max-width:100%}
-img,video,svg{max-width:100%}
-#home{min-height:100vh}@supports(min-height:100svh){#home{min-height:100svh}}
-@media(max-width:860px){
- #home{background-attachment:scroll,scroll,scroll,scroll,scroll}
- .photo{margin:10px 16px 30px 6px}
-}
-@media(max-width:600px){
- body{font-size:15px}
- .wrap{padding:0 16px}
- section{padding:60px 0}
- nav .wrap{height:58px}.brand{font-size:17px}
- nav ul{top:58px;max-height:calc(100vh - 58px);overflow-y:auto}nav li a{padding:12px 10px;font-size:15px}
- #home{padding:84px 0 56px}
- #home h1{font-size:12.5vw;text-shadow:2px 2px 0 #000,4px 4px 0 var(--pk),6px 6px 0 #000,8px 8px 0 var(--mt)}
- #home h1 small{font-size:12px;width:auto;transform:none;margin-bottom:18px}
- .words{width:auto;font-size:22px;margin:24px 0 18px;transform:none;border-width:3px}
- .words:before{display:block;font-size:14px}
- .hero-p{font-size:14px;padding:12px 14px;box-shadow:5px 5px 0 var(--or)}
- .hud{gap:8px;margin-top:26px}.hud span{font-size:11px;padding:3px 8px}
- #jet{width:150px;top:14%}
- .radar{width:260px;height:260px;right:-100px;bottom:-100px}
- .tag{font-size:13px}
- h2{font-size:8.4vw;text-shadow:2px 2px 0 #000,4px 4px 0 var(--sh,var(--pk)),6px 6px 0 #000;margin-bottom:16px}
- .lead{font-size:15px;margin-bottom:26px}
- #contact .lead,#services .lead{padding:10px 12px}
- .btn{padding:12px 20px;font-size:14px;box-shadow:4px 4px 0 #000;border-width:3px}
- .spec{box-shadow:6px 6px 0 #000}.spec li{flex-wrap:wrap;padding:10px 12px;gap:2px 12px;font-size:14px}.spec li span:last-child{text-align:left;word-break:break-word}
- .photo{box-shadow:8px 8px 0 var(--cob),8px 8px 0 2px #000;margin:6px 10px 30px 4px}
- .bars{gap:20px}.bar b{font-size:14px}.trk{height:20px}
- .chips{gap:8px;margin-top:30px}.chips span{font-size:12px;padding:2px 9px}
- .tl{border-left-width:5px;margin-left:16px;padding-left:18px;gap:34px}
- .job{padding:16px;box-shadow:6px 6px 0 var(--ink)}
- .job:before{left:-45px;top:12px;width:34px;height:34px;font-size:16px}
- .job h3{font-size:25px;line-height:1}.job .when{font-size:13px}.job li{font-size:14px}
- .card{padding:18px;box-shadow:6px 6px 0 #000}.card h3{font-size:26px}.card i{font-size:34px}
- .card:hover{transform:none;box-shadow:6px 6px 0 #000}
- .quote{font-size:16px;padding:16px;box-shadow:6px 6px 0 var(--pk);transform:none}
- #hire-video{padding:80px 0}#hire-video h2{font-size:8.4vw;text-shadow:2px 2px 0 #000,4px 4px 0 var(--pk)}#hire-video p{font-size:14px}
- #count{padding:44px 0;border-bottom-width:12px}#count .wrap{grid-template-columns:1fr 1fr;gap:14px}
- .ct{padding:14px 8px;box-shadow:5px 5px 0 #000}.ct b{font-size:34px}.ct span{font-size:11px}
- .mq{font-size:18px;padding:6px 0}
- .filters{gap:8px}.filters button{padding:7px 10px;font-size:12px;box-shadow:3px 3px 0 #000}
- #gal{gap:18px}.g{border-width:4px;box-shadow:5px 5px 0 var(--pk)}.g:nth-child(3n+2){box-shadow:5px 5px 0 var(--cob)}.g:nth-child(3n){box-shadow:5px 5px 0 var(--or)}
- #lb{padding:12px}
- input,textarea{padding:12px;font-size:16px;box-shadow:4px 4px 0 var(--mt)}
- .social{gap:14px;margin-top:40px}.social i{font-size:28px;padding:8px 12px;box-shadow:4px 4px 0 #000}
- footer p{gap:10px 14px;font-size:12px}footer{border-top-width:12px}
- #top{width:44px;height:44px;right:12px;bottom:12px}
-}
-@media(max-width:360px){h2{font-size:8vw}#home h1{font-size:12vw}.brand{font-size:15px}}
-</style>
-</head>
-<body>
-<div id="pre"><div class="ring"></div><div class="tag">PRE-FLIGHT CHECKS…</div></div>
+    <!-- ==================== FLOATING PILL NAVBAR ==================== -->
+    <header class="site-header" id="siteHeader">
+      <div class="nav-pill">
+        <a class="wordmark" href="#top" aria-label="Ankit Panigrahi home">
+          <span>ankit</span><span class="wordmark-badge">.cv</span>
+        </a>
 
-<nav><div class="wrap"><a class="brand" href="#home">Ankit’s <b>Portfolio</b></a><button id="mb" aria-label="Menu">Menu</button>
-<ul id="menu"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#services">Works</a></li><li><a href="#hireme">Hire</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#work">Programmes</a>
+          <a href="#experience">Experience</a>
+          <a href="#capabilities">Skills</a>
+          <a href="#focus">Focus</a>
+          <a href="#timeline">Flight Log</a>
+          <a href="#gallery">Hangar</a>
+          <a href="#contact">Contact</a>
+        </nav>
 
-<div id="alt"><i id="altd"></i><em id="altv">FL000</em><span>FL450</span><span>FL300</span><span>FL150</span><span>FL000</span></div>
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="themeToggle"
+            aria-label="Toggle light and dark theme"
+            title="Toggle light / dark theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
 
-<header id="home">
- <svg id="jet" viewBox="0 0 260 90" aria-hidden="true"><path fill="#eaf2ff" d="M250 45 205 40 140 6 118 6 148 40 70 40 38 22 22 22 40 45 22 68 38 68 70 50 148 50 118 84 140 84 205 50z"/><path fill="#ff5a1f" d="M20 45 0 38v14z"/></svg>
- <div class="radar"></div>
- <div class="wrap">
-  <h1><small>Hello, I’m 😊 · Aerospace Design Engineer</small>Ankit<br>Panigrahi</h1>
-  <div class="words"><span id="w"></span><span id="cur"></span></div>
-  <p class="hero-p">Aerospace Design Engineer with 3.5 years of experience in design, development and qualification of fuel system LRUs for combat aircraft (AMCA, LCA Mk2) and test rigs. From concept design and theoretical stress analysis to CAD, ICDs, PDR and CDR reports, I work hand in hand with Engineering, Manufacturing and Business Development teams.</p>
-  <a class="btn" href="#portfolio">See the hardware</a> <a class="btn alt" href="#contact">Mission control</a>
-  <div class="hud"><span>PLATFORM <b>AMCA · LCA Mk2</b></span><span>SYSTEM <b>FUEL LRUs</b></span><span>STANDARDS <b>MIL-STD · ISO · STANAG</b></span><span>Certifications <b>CEMILAC · ARDC</b></span><span>BASE <b>BENGALURU</b></span></div>
- </div>
-</header>
-<div class="mq"><div id="mq1"></div></div>
+          <a class="nav-text-link" href="./Ankit%20CV%20(V18).pdf" target="_blank" rel="noopener">
+            Resume PDF
+          </a>
 
-<section id="about"><div class="wrap two">
- <div><span class="tag">Flight crew briefing</span><h2>About</h2>
-  <p class="lead">Aerospace Design Engineer with 3.5 years in <b>Light Combat Aircraft and AMCA fuel system design</b> and aerospace product development. I take ownership from <b>technical specification, concept design and theoretical stress calculations</b> to <b>GA and detail drawings, ICDs, PDR and CDR</b>, then on to prototype and qualification units, with exposure to FEA, CFD, thermal and modal analysis. Committed to advancing aerospace technology through precision and expertise, and open to opportunities in India and overseas.</p>
-  <ul class="spec"><li><span>Name</span><span>Ankit Panigrahi</span></li><li><span>Date of birth</span><span>June 25, 2002</span></li><li><span>Role</span><span>Aerospace Design Engineer, FCL</span></li><li><span>Address</span><span>Whitefield Main Road, Mahadevapura, Bengaluru, Karnataka, India - 560048</span></li><li><span>Email</span><span>ankitpanigrahi78@gmail.com</span></li><li><span>Phone</span><span>+91 7735791012</span></li></ul>
-  <a class="btn" href="uploads/Ankit%20CV%20(V18).pdf" download>Download CV</a></div>
- <div class="photo"><img src="uploads/about_04.jpg" alt="Ankit Panigrahi"></div>
-</div></section>
+          <a class="pill-cta pill-cta-sm" href="#work">
+            <span>See work</span>
+            <span class="pill-cta-arrow" aria-hidden="true">→</span>
+          </a>
 
-<section id="skills"><div class="wrap"><span class="tag">Instrument panel</span><h2>Skills</h2>
- <p class="lead">My technical skills and expertise levels, from hands-on CAD and simulation to aerospace documentation and certification support.</p>
- <div class="bars" id="bars"></div>
- <div class="chips" id="chips"></div></div></section>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg class="menu-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+            <svg class="menu-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
 
-<section id="experience"><div class="wrap"><span class="tag">Flight log</span><h2>Experience</h2>
- <p class="lead">3.5 years across two organisations, all of it pointed at one thing: getting combat aircraft fuel system hardware designed, reviewed and qualified.</p>
- <div class="tl">
-  <div class="job"><h3>Aerospace Design Engineer · FCL (Fluid Controls Limited)</h3><div class="when">Dec 2025 – Present · AMCA (ADA) programme</div>
-   <p>Design and development of three fuel system LRUs: a <b>Quick Disconnecting Coupling (QDC)</b> for ground pressurisation of the tank, a <b>Non-Return Valve with Thermal Relief Sub-Assembly</b>, and the <b>Engine Feed Line Coupling</b> for direct fuel transfer from feeder tank to engine.</p>
-   <h4>What I did</h4><ul><li>Took all 3 LRUs end to end: specification review, conceptual calculations, multiple concepts, final selection, assembly and sub-assembly design.</li><li>Material selection, weight budgeting, locking mechanisms, BOMs and assembly details.</li><li>Theoretical stress, spring, O-ring and flow calculations; technical compliance matrices.</li><li>Fault Hazard Analysis, reliability support and Acceptance Test Procedures (ATP).</li><li>Analysis team member for FEA, CFD, thermal and modal studies.</li><li>GA, detail drawings and ICDs, with 3D models in SolidWorks.</li><li>Completed PDR for all 3 LRUs; prototype and qualification units released for CDR.</li></ul></div>
-  <div class="job"><h3>Junior Project Engineer · CTTC (Ministry of MSME)</h3><div class="when">Apr 2023 – Nov 2025 · Deputed to ADA</div>
-   <p>3-month intensive training on aerospace manufacturing workflows, CAD to testing, then deputation to the Aeronautical Development Agency for LRU and system design.</p>
-   <h4>Retractable probe, drogue and relief valves (LCA Mk2) and fuel pipeline routing</h4><ul><li>Prepared LRU level requirements for the combat aircraft fuel system, aligned with ISO, MIL-STD, STANAG, CEMILAC and ARDC.</li><li>Compliance matrices; design to MIL-STD-810H; support for PDR and CDR and indigenous development.</li><li>ICDs in CATIA and Enovia with full lifecycle traceability; reports and presentations.</li><li>Hand-calculated stress analysis; 2D schematics in AutoCAD; assembly procedures.</li><li>MDI, Kit of Parts, process sheets, DMUs and BOMs.</li><li>Fuel pipeline routing models for Navy and Air Force directorates.</li></ul>
-   <h4>Universal test rig for valves</h4><ul><li>2D/3D CAD for fuel test rigs per ASME Section VIII Div 1.</li><li>Prepared and ran ATPs; coordinated high/low temperature, altitude and endurance tests.</li></ul></div>
- </div></div></section>
+      <!-- Mobile Drawer -->
+      <div class="mobile-drawer" id="mobileDrawer" hidden>
+        <div class="mobile-drawer-inner">
+          <a href="#work">Programmes</a>
+          <a href="#experience">Experience</a>
+          <a href="#capabilities">Skills</a>
+          <a href="#focus">Focus</a>
+          <a href="#timeline">Flight Log</a>
+          <a href="#gallery">Hangar (24)</a>
+          <a href="#contact">Contact</a>
+          <a href="./Ankit%20CV%20(V18).pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+          <div class="mobile-drawer-foot">
+            <button type="button" class="pill-secondary w-full" id="mobileThemeBtn">Toggle Light / Dark</button>
+            <button type="button" class="pill-cta w-full" data-open-contact>
+              <span>Message Ankit</span>
+              <span class="pill-cta-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
 
-<section id="education"><div class="wrap"><span class="tag">Pilot training record</span><h2>Education</h2>
- <div class="grid" id="edu"></div></div></section>
+    <main id="main">
+      <!-- ==================== HERO ==================== -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-identity">
+              <img class="avatar-photo" src="uploads/about_04.jpg" alt="Ankit Panigrahi" />
+              <div>
+                <div class="hero-name">Ankit Panigrahi</div>
+                <div class="hero-status">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span>Aerospace Design Engineer · Whitefield, Bengaluru</span>
+                </div>
+              </div>
+            </div>
 
-<section id="services"><div class="wrap"><span class="tag">Capabilities</span><h2>Works</h2>
- <p class="lead">A full suite of design services built on CAD, analysis and aerospace discipline, to create precise digital models that optimise performance and efficiency.</p>
- <div class="grid" id="works"></div></div></section>
+            <h1 class="hero-title">
+              I design combat<br />
+              fuel <span class="marker-signal">LRUs.</span>
+            </h1>
 
-<section id="hireme"><div class="wrap"><span class="tag">Recruiting</span><h2>Hire Me</h2>
- <p class="quote">“If you’re looking for someone to bring your ideas to life with precision and creativity, hire me, and let this engineer build the future of your company!” ✨🚀🔭</p></div></section>
-<div id="hire-video"><video autoplay loop muted playsinline><source src="uploads/Flight.mp4" type="video/mp4"></video>
- <div class="wrap"><h2>I’m <u>available</u> for getting hired.</h2><p style="max-width:700px;margin:0 auto 24px">“Passionate about science, technology and space, I strive to push the boundaries of innovation and explore the infinite possibilities that lie beyond.”</p><a class="btn" href="mailto:ankitpanigrahi78@gmail.com">Hire Me</a></div></div>
+            <p class="hero-sub">
+              Aerospace Design Engineer with 3.5 years in design, development
+              &amp; qualification of fuel system LRUs for combat aircraft (AMCA,
+              LCA Mk2) and test rigs — from technical specification and stress
+              calculations to ICDs, PDR, CDR &amp; qualification units.
+            </p>
 
-<div id="count"><div class="wrap" id="cts"></div></div>
+            <div class="hero-actions">
+              <a class="pill-cta" href="#work">
+                <span>See programmes</span>
+                <span class="pill-cta-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="pill-secondary" href="./Ankit%20CV%20(V18).pdf" target="_blank" rel="noopener">
+                Download CV
+              </a>
+            </div>
 
-<section id="portfolio"><div class="wrap"><span class="tag">Hangar</span><h2>Portfolio</h2>
- <p class="lead">My work spans aerospace, automotive and robotics sectors, and I continuously seek innovative solutions to drive project success.</p>
- <div class="filters" id="fl"></div><div id="gal"></div></div></section>
-<div id="lb"><img alt=""></div>
+            <a class="hero-anchor-link" href="#timeline">
+              Or view flight log timeline <span aria-hidden="true">↓</span>
+            </a>
+          </div>
 
-<section id="contact"><div class="wrap"><span class="tag">Mission control</span><h2>Contact</h2>
- <p class="lead"><b>Want to tell me something? I’m here to listen.</b> Have any queries? I’m here to answer.</p>
- <form id="cf"><div class="col"><input id="n" placeholder="Your Name" required><input id="e" type="email" placeholder="Your Email" required><input id="p" type="tel" placeholder="Your Phone"></div><textarea id="m" placeholder="Your Message" required></textarea><button class="btn" type="submit">Send Message</button></form>
- <div class="social">
-  <a href="https://github.com/ankitpanigrahi78/portfolio.git" target="_blank" rel="noopener"><i class="bi bi-github"></i>GitHub</a>
-  <a href="https://www.linkedin.com/in/panigrahi-ankit-4b520a209/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i>LinkedIn</a>
-  <a href="https://www.naukri.com/mnjuser/profile" target="_blank" rel="noopener"><i class="bi bi-briefcase-fill"></i>Naukri</a>
-  <a href="tel:+917735791012"><i class="bi bi-phone"></i>Phone</a>
-  <a href="mailto:ankitpanigrahi78@gmail.com"><i class="bi bi-envelope-fill"></i>Email</a></div></div></section>
+          <!-- Tilted Stacked Showcase Frame Switcher (Real CAD renders!) -->
+          <div class="hero-stage">
+            <div class="stack-stage" id="heroStage">
+              <div class="stack-back stack-back-2" aria-hidden="true"></div>
+              <div class="stack-back stack-back-1" aria-hidden="true"></div>
+              <div class="browser-frame hero-browser" id="heroBrowser">
+                <div class="browser-chrome">
+                  <span class="browser-url" id="heroUrl">AMCA (ADA) · Fluid Controls Limited</span>
+                </div>
+                <div class="browser-body hero-img-wrap" id="heroPreview"></div>
+              </div>
+            </div>
 
-<footer><p><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#services">Works</a><a href="#hireme">Hire</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></p><small>© Ankit Panigrahi · Designed for altitude</small></footer>
-<a id="top" href="#home" aria-label="Back to top">▲</a>
+            <div class="hero-caption-row">
+              <p class="hero-caption" id="heroCaption">
+                <strong>AMCA Fuel System LRUs.</strong> QDC, NRV with thermal relief, and Engine Feed Line Coupling.
+              </p>
+              <button type="button" class="pill-outline-sm" id="heroDetailBtn">
+                Case study <span aria-hidden="true">↗</span>
+              </button>
+            </div>
 
-<script>
-const $=s=>document.querySelector(s),H=(el,h)=>$(el).innerHTML=h;
-addEventListener('load',()=>{$('#pre').classList.add('out');setTimeout(()=>$('#pre').remove(),700);document.querySelectorAll('.trk div').forEach(d=>d.style.width=d.dataset.p+'%')});
-$('#mb').onclick=()=>$('#menu').classList.toggle('open');$('#menu').onclick=()=>$('#menu').classList.remove('open');
-// typewriter headline
-const W=["Design & Development.","Aerospace & Mechanical Design.","Concept Design.","Theoretical Stress Analysis.","Aerospace Documentation & Certification.","Fuel System LRUs.","CATIA V5, SolidWorks, AutoCAD, NX."];let wi=0,ci=0,del=0;
-(function t(){const w=W[wi];ci+=del?-1:1;$('#w').textContent=w.slice(0,ci);let d=del?25:60;if(!del&&ci==w.length){del=1;d=1400}else if(del&&!ci){del=0;wi=(wi+1)%W.length;d=300}setTimeout(t,d)})();
-H('#mq1',('<span>AMCA ✦ LCA Mk2 ✦ Fuel System LRUs ✦ PDR ✦ CDR ✦ MIL-STD-810H ✦ CEMILAC ✦ CATIA V5 ✦ GD&amp;T ✦ Test Rigs ✦ </span>').repeat(8));
-// skills
-const S=[["Design & Development",90],["CAD Software (3D & 2D)",90],["Simulation (MATLAB)",75],["Analysis (Theoretical)",75],["Report / Documentation",90],["Concept Design",75],["Aerospace Standards & Compliance",85],["GD&T and Drawings",85]];
-H('#bars',S.map(s=>`<div class="bar"><b><span>${s[0]}</span><span>${s[1]}%</span></b><div class="trk"><div data-p="${s[1]}"></div></div></div>`).join(''));
-H('#chips',["CATIA V5","SolidWorks","AutoCAD","Creo","NX Unigraphics","Enovia","Teamcenter (Basic)","MATLAB","FEA / CFD support","Thermal & Modal","ICDs","BOM Management","Material Selection","Weight Budgeting","Locking Mechanisms","Spring, O-Ring & Flow Calcs","Fault Hazard Analysis","PDR & CDR","Compliance Matrix","QTP / ATP","MIL-STD-810H","ISO","STANAG","ASME Sec VIII Div 1","CEMILAC","ARDC","RCA","Process Sheets & KOP","Piping & Tubing","Cost Reduction","Problem Solving","Client-facing Communication","Project Handling","Teamwork","Presentation Skills"].map(x=>`<span>${x}</span>`).join(''));
-// education
-H('#edu',[["B.Tech","GITA Autonomous College, Bhubaneswar","2023","bi-mortarboard"],["12th","Times Scholars Gurukul, Bhubaneswar","2019","bi-book"],["10th","Army Public School, Kanpur","2017","bi-backpack"],["Certifications","GD&T Fundamentals · MATLAB Training · Master Certification Course in CAD & CAM · CATIA Piping, Tubing & Digital Mockups (Dassault Systèmes)","","bi-patch-check"]].map(e=>`<div class="card"><i class="bi ${e[3]}"></i><h3>${e[0]}${e[2]?' · '+e[2]:''}</h3><p>${e[1]}</p></div>`).join(''));
-// works
-H('#works',[["bi-box","3-D Design","3D modelling, rendering and assembly design that turn concepts into detailed, manufacturable models. Every component is accurately represented before it moves to production."],["bi-speedometer2","Stress Calculations & Manufacturing","Theoretical stress, spring, O-ring and flow calculations, with FEA, CFD, thermal and modal analysis support, to validate designs that are robust and ready for efficient manufacturing."],["bi-file-earmark-ruled","Aerospace Documentation","Technical drawings, ICDs, compliance matrices, test procedures, PDR and CDR reports that support quality control and streamlined production to MIL-STD, ISO, STANAG and CEMILAC requirements."],["bi-headset","Smart Work & Dedication","Post-design support from concept to production: troubleshooting, design modifications and expert advice to integrate CAD models into your manufacturing process."],["bi-graph-up-arrow","MATLAB Simulation & Plotting Graphs","MATLAB models of dynamic systems to validate performance under varied conditions, with detailed graphs that show trends and system response and support data-driven decisions."],["bi-lightbulb","Design Training & Customisation","Customised design support that helps teams master CAD tools, simulation and MATLAB analysis, through hands-on workshops on best practices, troubleshooting and real-world applications."]].map(w=>`<div class="card"><i class="bi ${w[0]}"></i><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join(''));
-// counters
-const C=[[5,"Awards"],[8,"Complete Projects"],[4,"Happy Customers"],[3.5,"Years in Aerospace"],[493,"Cups of Coffee"]];
-H('#cts',C.map(c=>`<div class="ct"><b data-t="${c[0]}">0</b><span>${c[1]}</span></div>`).join(''));
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();document.querySelectorAll('.ct b').forEach(b=>{const t=+b.dataset.t,s=performance.now();(function f(n){const k=Math.min(1,(n-s)/1800);b.textContent=t%1?(t*k).toFixed(1):Math.round(t*k);if(k<1)requestAnimationFrame(f)})(s)})})).observe($('#count'));
-// gallery
-const G=[["01","be"],["02","acb"],["03","ac"],["04","ba"],["05","abc"],["07","abc"],["08","ac"],["09","abc"],["10","ac"],["11","ac"],["12","ac"],["13","ac"],["14","abc"],["15","abc"],["16","ace"],["17","ae"],["18","ae"],["19","ad"],["20","ad"],["21","abd"],["22","ac"],["23","af"],["24","af"],["06","cba"]];
-const F=[["*","All"],["a","3-D Design"],["b","Manufacturing Design"],["c","Simulation Design"],["d","Electrical Design"],["e","Robotics Design"],["f","Aerospace Design"]];
-H('#gal',G.map(g=>`<div class="g" data-t="${g[1]}" data-n="FIG-${g[0]}"><img loading="lazy" src="uploads/gallery_img-${g[0]}.jpg" alt="Project ${g[0]}" onerror="this.style.display='none'"></div>`).join(''));
-H('#fl',F.map((f,i)=>`<button class="${i?'':'on'}" data-f="${f[0]}">${f[1]}</button>`).join(''));
-$('#fl').onclick=e=>{const f=e.target.dataset.f;if(!f)return;document.querySelectorAll('#fl button').forEach(b=>b.classList.toggle('on',b==e.target));document.querySelectorAll('.g').forEach(g=>g.classList.toggle('hide',f!='*'&&!g.dataset.t.includes(f)))};
-$('#gal').onclick=e=>{const i=e.target.closest('.g img');if(i){$('#lb img').src=i.src;$('#lb').classList.add('on')}};$('#lb').onclick=()=>$('#lb').classList.remove('on');
-// altitude gauge + active nav
-const secs=[...document.querySelectorAll('header,section')],links=[...document.querySelectorAll('#menu a')];
-addEventListener('scroll',()=>{const p=scrollY/(document.body.scrollHeight-innerHeight||1);$('#altd').style.top=(p*100)+'%';$('#altv').style.top=(p*100)+'%';$('#altv').textContent='FL'+String(Math.round(p*450)).padStart(3,'0');let c='';secs.forEach(s=>{if(s.getBoundingClientRect().top<150)c=s.id});links.forEach(a=>a.classList.toggle('on',a.hash=='#'+c))},{passive:true});
-// contact -> mailto
-$('#cf').onsubmit=e=>{e.preventDefault();const b=`Hello,\n\nMy Name: ${$('#n').value}\nEmail: ${$('#e').value}\nPhone: ${$('#p').value}\nMessage: ${$('#m').value}`;location.href='mailto:ankitpanigrahi78@gmail.com?subject='+encodeURIComponent('Contact Form Inquiry')+'&body='+encodeURIComponent(b)};
-</script>
-</body>
+            <div class="hero-tabs" role="tablist" aria-label="Featured aerospace programmes">
+              <button type="button" class="hero-tab is-active" role="tab" aria-selected="true" data-hero-index="0">
+                <span>AMCA LRUs</span>
+                <span class="hero-tab-progress" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="hero-tab" role="tab" aria-selected="false" data-hero-index="1">
+                <span>LCA Mk2 / ADA</span>
+                <span class="hero-tab-progress" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="hero-tab" role="tab" aria-selected="false" data-hero-index="2">
+                <span>Test Rigs</span>
+                <span class="hero-tab-progress" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="hero-tab" role="tab" aria-selected="false" data-hero-index="3">
+                <span>CAD Hangar</span>
+                <span class="hero-tab-progress" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STATS STRIP + MARQUEE ==================== -->
+      <section class="stats-band" aria-label="Verified career metrics">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-number">3.5</div>
+              <p class="stat-label">years designing &amp; qualifying combat aircraft fuel system LRUs</p>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">3</div>
+              <p class="stat-label">major AMCA (ADA) fuel system LRUs led end-to-end at FCL</p>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">24</div>
+              <p class="stat-label">3D CAD, aerospace, simulation &amp; robotics renders in the Hangar</p>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">2023</div>
+              <p class="stat-label">B.Tech graduate from GITA Autonomous College, Bhubaneswar</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="marquee-wrap" aria-label="Tools, standards and airworthiness">
+          <div class="marquee-track" id="techMarquee"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PINNED SCROLL-DRIVEN HORIZONTAL WORK ==================== -->
+      <section class="work-pin-section" id="work" aria-label="Key programmes and work">
+        <div class="work-pin-sticky">
+          <div class="work-pin-viewport">
+            <div class="work-pin-track" id="workTrack">
+              <div class="work-intro-slide">
+                <h2 class="work-intro-title">Engineered<br />for altitude.</h2>
+                <p class="work-intro-sub">
+                  Real aerospace fuel system hardware, test rigs, and 3D CAD
+                  assemblies — taken from specification through PDR, CDR, and
+                  qualification testing.
+                </p>
+                <div class="work-intro-hint">
+                  <span>Scroll to explore</span>
+                  <span class="hint-arrow" aria-hidden="true">→</span>
+                </div>
+              </div>
+              <!-- Programme cards injected by app.js -->
+            </div>
+          </div>
+
+          <div class="work-bottom-bar">
+            <div class="work-progress-rail">
+              <div class="work-progress-bar" id="workProgressBar"></div>
+            </div>
+            <div class="work-nav-arrows">
+              <span class="work-counter" id="workCounter">01 / 04</span>
+              <button type="button" class="circle-nav-btn" id="workPrev" aria-label="Previous programme">←</button>
+              <button type="button" class="circle-nav-btn" id="workNext" aria-label="Next programme">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DUAL EXPERIENCE CARDS ==================== -->
+      <section class="experience-section" id="experience">
+        <div class="container">
+          <div class="section-head-compact">
+            <h2 class="section-title">Two chapters.<br />Built to fly.</h2>
+            <p class="section-sub">
+              Full-time aerospace engineering ownership across Fluid Controls
+              Limited (FCL) and CTTC (Ministry of MSME), deputed to ADA.
+            </p>
+          </div>
+
+          <div class="dual-cards">
+            <!-- Solid Signal Lime Card (Current Role) -->
+            <article class="role-card role-card-signal">
+              <div>
+                <div class="role-card-top">
+                  <span class="role-badge-dark">Current role</span>
+                  <span class="role-loc">Dec 2025 – Present · AMCA (ADA)</span>
+                </div>
+                <h3 class="role-card-title">FCL (Fluid Controls Limited)</h3>
+                <p class="role-card-subtitle">
+                  Aerospace Design Engineer owning three AMCA fuel system LRUs
+                  end-to-end: QDC, Non-Return Valve w/ Thermal Relief, and
+                  Engine Feed Line Coupling.
+                </p>
+
+                <ul class="role-check-grid">
+                  <li><span class="role-check-dot">✓</span><span>QDC ground pressurisation</span></li>
+                  <li><span class="role-check-dot">✓</span><span>NRV + thermal relief valve</span></li>
+                  <li><span class="role-check-dot">✓</span><span>Engine feed line coupling</span></li>
+                  <li><span class="role-check-dot">✓</span><span>SolidWorks 3D, GA &amp; ICDs</span></li>
+                  <li><span class="role-check-dot">✓</span><span>Stress, spring &amp; O-ring calcs</span></li>
+                  <li><span class="role-check-dot">✓</span><span>FHA, ATP &amp; FEA/CFD team</span></li>
+                </ul>
+              </div>
+
+              <div class="role-card-foot">
+                <div>
+                  <div class="role-metric-label">Review status</div>
+                  <div class="role-metric-val">PDR<span> → released for CDR</span></div>
+                </div>
+                <a class="pill-dark" href="#timeline">
+                  <span>Flight log</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Dark Card (Previous Role) -->
+            <article class="role-card role-card-dark">
+              <div>
+                <div class="role-card-top">
+                  <span class="role-badge-muted">Previous role</span>
+                  <span class="role-loc">Apr 2023 – Nov 2025 · Deputed to ADA</span>
+                </div>
+                <h3 class="role-card-title">CTTC (Ministry of MSME)</h3>
+                <p class="role-card-subtitle">
+                  Junior Project Engineer — 3-month intensive aerospace workflow
+                  training, then deputation to ADA for LCA Mk2 fuel LRUs &amp;
+                  Universal Test Rig design.
+                </p>
+
+                <ul class="role-check-grid role-check-grid-single">
+                  <li><span class="role-check-dot-lime">✓</span><span>Retractable probe, drogue &amp; relief valves for LCA Mk2</span></li>
+                  <li><span class="role-check-dot-lime">✓</span><span>Fuel pipeline routing models for Navy &amp; Air Force Directorates</span></li>
+                  <li><span class="role-check-dot-lime">✓</span><span>ICDs in CATIA &amp; Enovia · ISO, MIL-STD-810H, STANAG, CEMILAC &amp; ARDC</span></li>
+                  <li><span class="role-check-dot-lime">✓</span><span>Universal Test Rig (ASME Sec VIII Div 1), ATPs &amp; altitude/endurance tests</span></li>
+                </ul>
+              </div>
+
+              <div class="role-card-foot">
+                <div>
+                  <div class="role-metric-label">Deliverables</div>
+                  <div class="role-metric-val">MDI<span> · KOP · DMU · BOM</span></div>
+                </div>
+                <a class="pill-secondary" href="#gallery">
+                  <span>Open hangar</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SKILLS 3-COL BENTO GRID ==================== -->
+      <section class="capabilities-section" id="capabilities">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <h2 class="section-title">Instrument panel.</h2>
+              <p class="section-sub">
+                Technical skills, CAD/PLM tools, calculations, and airworthiness
+                standards drawn strictly from Ankit CV (V18).pdf.
+              </p>
+            </div>
+            <a class="underline-link" href="./Ankit%20CV%20(V18).pdf" target="_blank" rel="noopener">
+              Download Ankit CV (V18) <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="bento-grid" id="capabilitiesGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== INTERACTIVE FOCUS EXPLORER ==================== -->
+      <section class="focus-section" id="focus">
+        <div class="container">
+          <div class="section-head-compact">
+            <h2 class="section-title">Pick a system.<br />Here's the proof.</h2>
+            <p class="section-sub">
+              Choose an engineering domain to review Ankit's real workflow,
+              standards, and documented hardware deliverables.
+            </p>
+          </div>
+
+          <div class="focus-layout">
+            <div>
+              <div class="focus-list-label">Explore Ankit's work in...</div>
+              <div class="focus-list" role="tablist" aria-label="Aerospace focus areas"></div>
+            </div>
+
+            <div class="focus-panel" id="focusPanel" role="tabpanel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCROLL-FILLING VERTICAL TIMELINE ==================== -->
+      <section class="timeline-section" id="timeline">
+        <div class="container timeline-layout">
+          <div class="timeline-sticky">
+            <h2 class="section-title">Flight log &amp;<br />training.</h2>
+            <p class="section-sub">
+              Work history, Dassault Systèmes &amp; CAD/CAM certifications, and
+              academic record — ordered cleanly on one track.
+            </p>
+            <a class="underline-link mt-6" href="./Ankit%20CV%20(V18).pdf" target="_blank" rel="noopener">
+              Open Ankit CV PDF <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="timeline-wrapper">
+            <div class="timeline-rail" aria-hidden="true">
+              <div class="timeline-rail-fill" id="timelineFill"></div>
+            </div>
+            <ol class="timeline-track" id="timelineList"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FILTERABLE CAD HANGAR (ALL 24 RENDERS) ==================== -->
+      <section class="hangar-section" id="gallery">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <h2 class="section-title">The Hangar.</h2>
+              <p class="section-sub">
+                24 documented 3D CAD, aerospace, manufacturing, simulation,
+                electrical, and robotics figures from Ankit's live portfolio.
+              </p>
+            </div>
+            <span class="hangar-count" id="hangarCount">Showing 24 of 24</span>
+          </div>
+
+          <div class="hangar-filters" id="hangarFilters" role="tablist" aria-label="Filter hangar figures"></div>
+          <div class="hangar-grid" id="hangarGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SPOTLIGHT: CERTIFICATIONS & STRENGTHS ==================== -->
+      <section class="awards-section" id="certifications">
+        <div class="container">
+          <div class="award-spotlight" id="certPanel"></div>
+          <div class="award-tabs" role="tablist" aria-label="Certifications and strengths"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SPLIT LIME CTA BANNER (WITH REAL PORTRAIT!) ==================== -->
+      <section class="cta-section" id="contact">
+        <div class="container">
+          <div class="cta-banner">
+            <div class="cta-banner-left">
+              <h2 class="cta-banner-title">Cleared for<br />take-off?</h2>
+              <p class="cta-banner-sub">
+                Open to Aerospace &amp; Mechanical Design Engineering
+                opportunities in India and overseas. Based in Whitefield,
+                Bengaluru - 560048.
+              </p>
+
+              <div class="cta-banner-actions">
+                <button type="button" class="pill-dark" data-open-contact>
+                  <span>Message Ankit</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <a class="pill-lime-outline" href="./Ankit%20CV%20(V18).pdf" target="_blank" rel="noopener">
+                  <span>Download CV</span>
+                </a>
+                <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="ankitpanigrahi78@gmail.com">
+                  <span>ankitpanigrahi78@gmail.com</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <p class="cta-banner-foot">
+                Direct line: <a href="tel:+917735791012">+91 7735791012</a> · Also on <a href="https://www.linkedin.com/in/panigrahi-ankit-4b520a209/" target="_blank" rel="noopener">LinkedIn</a>
+              </p>
+            </div>
+
+            <div class="cta-banner-right">
+              <img class="cta-portrait" src="uploads/about_04.jpg" alt="Ankit Panigrahi — Aerospace Design Engineer" />
+              <div class="cta-portrait-overlay">
+                <div class="portrait-caption">
+                  Aerospace Design Engineer at FCL · Former CTTC / ADA deputation · AMCA &amp; LCA Mk2 fuel system LRUs, MIL-STD-810H, CEMILAC &amp; ARDC.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER + FULL-WIDTH WATERMARK ==================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a class="wordmark" href="#top">
+              <span>ankit</span><span class="wordmark-badge">.cv</span>
+            </a>
+            <div class="footer-brand-sub">Aerospace Design Engineer · FCL</div>
+            <p class="footer-bio">
+              3.5 years designing and qualifying combat aircraft fuel system
+              LRUs (AMCA, LCA Mk2) and aerospace test rigs. Whitefield,
+              Bengaluru - 560048.
+            </p>
+            <div class="footer-ctas">
+              <a class="pill-cta pill-cta-sm" href="#work">
+                <span>See work</span>
+                <span class="pill-cta-arrow" aria-hidden="true">→</span>
+              </a>
+              <button type="button" class="pill-secondary pill-sm" data-open-contact>Message</button>
+              <a class="footer-email" href="mailto:ankitpanigrahi78@gmail.com">ankitpanigrahi78@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3>Programmes &amp; Systems</h3>
+            <ul>
+              <li><a href="#work">AMCA Fuel System LRUs (FCL)</a></li>
+              <li><a href="#work">LCA Mk2 Valves &amp; Routing (ADA)</a></li>
+              <li><a href="#work">Universal Test Rig (ASME Sec VIII)</a></li>
+              <li><a href="#gallery">Hangar — 24 CAD Figures</a></li>
+              <li><a href="./Ankit%20CV%20(V18).pdf" target="_blank" rel="noopener">Download CV (V18 PDF)</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="#work">Programmes</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#capabilities">Instrument Panel</a></li>
+              <li><a href="#focus">Focus Areas</a></li>
+              <li><a href="#timeline">Flight Log</a></li>
+              <li><a href="#certifications">Certifications</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <ul>
+              <li><a href="https://github.com/ankitpanigrahi78" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/panigrahi-ankit-4b520a209/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://www.naukri.com/mnjuser/profile" target="_blank" rel="noopener">Naukri</a></li>
+              <li><a href="tel:+917735791012">+91 7735791012</a></li>
+              <li><a href="mailto:ankitpanigrahi78@gmail.com">Email</a></li>
+              <li><a href="https://ankitpanigrahi78.github.io/portfolio/" target="_blank" rel="noopener">Original Portfolio</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-meta">
+          <span>© 2026 Ankit Panigrahi. Verified from Ankit CV (V18).pdf &amp; portfolio.</span>
+          <span>Whitefield, Bengaluru - 560048</span>
+        </div>
+      </div>
+
+      <div class="footer-watermark-clip" aria-hidden="true">
+        <div class="footer-watermark">
+          <span>ankit</span><span class="watermark-badge">.cv</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Message Pill with real avatar -->
+    <button type="button" class="floating-msg-pill" data-open-contact aria-label="Message Ankit">
+      <img class="floating-avatar-img" src="uploads/about_04.jpg" alt="" />
+      <span>Message Ankit</span>
+    </button>
+
+    <!-- Programme Detail Modal -->
+    <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+      <div class="modal-card">
+        <button type="button" class="modal-close" data-close-modal="projectModal" aria-label="Close modal">✕</button>
+        <div id="projectModalContent"></div>
+      </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div class="modal-backdrop lb-backdrop" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-label="CAD figure preview">
+      <button type="button" class="modal-close lb-close" id="lbClose" aria-label="Close lightbox">✕</button>
+      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous figure">←</button>
+      <div class="lb-inner">
+        <img id="lbImg" src="" alt="" />
+        <div class="lb-caption" id="lbCaption"></div>
+      </div>
+      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next figure">→</button>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal-backdrop" id="contactModal" hidden role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+      <div class="modal-card modal-card-narrow">
+        <button type="button" class="modal-close" data-close-modal="contactModal" aria-label="Close modal">✕</button>
+        <div class="modal-eyebrow">Mission control</div>
+        <h3 class="modal-title" id="contactModalTitle">Message Ankit Panigrahi</h3>
+        <p class="modal-sub">
+          Aerospace Design Engineer · Whitefield, Bengaluru - 560048. Open to
+          opportunities in India and overseas.
+        </p>
+
+        <div class="contact-quick-grid">
+          <a class="contact-chip" href="mailto:ankitpanigrahi78@gmail.com">
+            <span class="chip-k">Email</span>
+            <span class="chip-v">ankitpanigrahi78@gmail.com</span>
+          </a>
+          <a class="contact-chip" href="tel:+917735791012">
+            <span class="chip-k">Phone</span>
+            <span class="chip-v">+91 7735791012</span>
+          </a>
+          <a class="contact-chip" href="https://www.linkedin.com/in/panigrahi-ankit-4b520a209/" target="_blank" rel="noopener">
+            <span class="chip-k">LinkedIn</span>
+            <span class="chip-v">panigrahi-ankit</span>
+          </a>
+          <a class="contact-chip" href="https://github.com/ankitpanigrahi78" target="_blank" rel="noopener">
+            <span class="chip-k">GitHub</span>
+            <span class="chip-v">ankitpanigrahi78</span>
+          </a>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <label>
+            <span>Your name</span>
+            <input type="text" name="senderName" placeholder="Your name" required />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="3" placeholder="Hi Ankit, I'd like to connect about..." required></textarea>
+          </label>
+          <button type="submit" class="pill-cta w-full">
+            <span>Open in Email App</span>
+            <span class="pill-cta-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./app.js"></script>
+  </body>
 </html>
